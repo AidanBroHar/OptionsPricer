@@ -1,20 +1,14 @@
-using CsvHelper;
-
 namespace OptionsPricer.Core.Csv;
 
+/// <summary>
+/// Placeholder: CSV import is being redesigned for the option chain format
+/// (type, strike, expiry, bid, ask, spot) and is not implemented yet.
+/// </summary>
 public static class CsvOptionReader
 {
-    public static IReadOnlyList<OptionContract> Read(TextReader reader)
-    {
-        using var csv = CsvReader.Create(reader, leaveOpen: true);
-        return csv.GetRecords<OptionContract>().ToList();
-    }
+    public static IReadOnlyList<OptionContract> Read(TextReader reader) =>
+        throw new NotImplementedException("CSV import is not implemented yet.");
 
-
-    public static IReadOnlyList<OptionContract> Read(string filePath)
-    {
-        using var reader = new StreamReader(filePath);
-        return Read(reader);
-    }
-
+    public static IReadOnlyList<OptionContract> Read(string filePath) =>
+        throw new NotImplementedException("CSV import is not implemented yet.");
 }
