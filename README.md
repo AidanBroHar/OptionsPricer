@@ -6,7 +6,7 @@ A C# library for pricing equity options: Black-Scholes and binomial tree pricing
 
 ## Features
 
-- [x] Read and write option contracts as CSV
+- [ ] Import option chains from CSV
 - [ ] European and American options (Black-Scholes, binomial tree)
 - [ ] Greeks: delta, gamma, vega, theta, rho
 - [ ] Implied volatility solver
@@ -27,26 +27,23 @@ dotnet test
 ## Project structure
 
 ```
-src/OptionsPricer.Core     Domain models and CSV reading/writing (pricing models to come)
+src/OptionsPricer.Core     Domain models (pricing models to come)
 src/OptionsPricer.Cli      Command-line app (optionspricer)
 tests/                     Unit tests
 ```
 
 Planned: `src/OptionsPricer.Engine` for batch pricing of option chains, and `benchmarks/` for performance benchmarks.
 
-## CSV format
+## CSV format (planned)
 
-One option contract per row, with a header:
+Option chains will be imported from CSV, one quote per row:
 
 ```csv
-id,type,spot,strike,rate,volatility,expiry_years
-AAPL-C-200,call,195.50,200,0.045,0.28,0.25
-SPX-P-5800,put,5950,5800,0.045,0.18,0.5
+type,strike,expiry,bid,ask,spot
+call,95,2027-01-15,7.10,7.30,101.20
+call,100,2027-01-15,3.90,4.05,101.20
+put,100,2027-01-15,2.40,2.55,101.20
 ```
-
-- `type` is `call` or `put`, in any case.
-- Columns can be in any order, and header names are matched ignoring case.
-- Numbers use `.` as the decimal separator, whatever the machine's locale.
 
 ## Conventions
 
