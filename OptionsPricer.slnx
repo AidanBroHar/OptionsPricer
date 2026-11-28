@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OptionsPricer.Cli/OptionsPricer.Cli.csproj" />
+    <Project Path="src/OptionsPricer.Core/OptionsPricer.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OptionsPricer.Core.Tests/OptionsPricer.Core.Tests.csproj" />
+  </Folder>
+</Solution>
