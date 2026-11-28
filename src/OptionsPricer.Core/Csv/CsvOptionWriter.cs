@@ -4,12 +4,12 @@ namespace OptionsPricer.Core.Csv;
 
 public static class CsvOptionWriter
 {
-    public static void Write(TextWriter writer, IEnumerable<PricedOption> rows)
+    public static void Write(TextWriter writer, IEnumerable<OptionContract> contracts)
     {
         using var csv = CsvWriter.Create(writer, leaveOpen: true);
-        csv.WriteHeader("id", "type", "spot", "strike", "rate", "volatility", "expiry_years", "price", "delta");
+        csv.WriteHeader("id", "type", "spot", "strike", "rate", "volatility", "expiry_years");
 
-        foreach (var (c, price, delta) in rows)
+        foreach (var c in contracts)
         {
             csv.WriteField(c.Id);
             csv.WriteField(c.Type == OptionType.Call ? "call" : "put");
@@ -18,10 +18,13 @@ public static class CsvOptionWriter
             csv.WriteField(c.Rate);
             csv.WriteField(c.Volatility);
             csv.WriteField(c.ExpiryYears);
-            csv.WriteField(Math.Round(price, 6));
-            csv.WriteField(Math.Round(delta, 6));
+            csv.EndRecord();
         }
-
     }
 
+    public static void Write(string filePath, IEnumerable<OptionContract> contracts)
+    {
+        using var writer = new StreamWriter(filePath);
+        Write(writer, contracts);
+    }
 }
